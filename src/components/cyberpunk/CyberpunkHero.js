@@ -54,8 +54,6 @@ export default function CyberpunkHero() {
   };
 
   useEffect(() => { scrollToBottom(); }, [commandHistory]);
-  useEffect(() => { if (showPrompt) scrollToBottom(); }, [showPrompt]);
-
   const handleKeyPress = (e) => {
     if (e.key === "Enter") handleCommand(currentCommand);
   };
@@ -66,7 +64,7 @@ export default function CyberpunkHero() {
 
   useEffect(() => {
     if (showPrompt && window.innerWidth >= 768 && terminalInputRef.current) {
-      terminalInputRef.current.focus();
+      terminalInputRef.current.focus({ preventScroll: true });
     }
   }, [showPrompt]);
 
@@ -90,7 +88,7 @@ export default function CyberpunkHero() {
           setTypedText(whoamiText);
           setShowPrompt(true);
           if (terminalInputRef.current && window.innerWidth >= 768) {
-            terminalInputRef.current.focus();
+            terminalInputRef.current.focus({ preventScroll: true });
           }
         }
       }, 15);
@@ -103,112 +101,87 @@ export default function CyberpunkHero() {
   }, [whoamiText]);
 
   return (
-    <section
-      id="terminal"
-      className="h-[calc(100vh-64px)] flex flex-col items-center justify-center pt-8 px-3 sm:px-4 md:px-8 pb-4"
-    >
-      {/* ASCII art welcome */}
-      <pre
-        className="text-center mb-4 hidden sm:block animate-pulse"
-        style={{
-          color: "var(--text-tertiary)",
-          fontSize: "0.55rem",
-          lineHeight: "1.2",
-          letterSpacing: "0.05em",
-          fontFamily: "var(--font-mono, Courier, monospace)",
-        }}
-      >
-        {`
-┌──────────────────────────────────────────────────┐
-│      ░▒▓  PERSONAL TERMINAL : LAYER 07  ▓▒░      │
-│                  connecting...                   │
-└──────────────────────────────────────────────────┘
-`}
-      </pre>
-
-      {/* Terminal — wrapped in retro double-border frame */}
-      <div
-        onClick={handleTerminalClick}
-        className="w-full max-w-5xl flex-grow mx-auto cursor-text cyber-frame flex flex-col"
-        style={{
-          boxShadow: "0 0 20px rgba(30, 227, 126, 0.05)",
-          maxHeight: "75vh",
-        }}
-      >
-        {/* Title bar */}
-        <div
-          className="flex items-center p-2 sm:p-3"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderBottom: "1px dashed var(--border)",
-          }}
-        >
-          <div className="flex space-x-2">
-            <div className="w-3 h-3 border border-[#152e20]" style={{ background: "#ca3a3a" }} />
-            <div className="w-3 h-3 border border-[#152e20]" style={{ background: "#eab308" }} />
-            <div className="w-3 h-3 border border-[#152e20]" style={{ background: "#1ee37e" }} />
-          </div>
-          <p className="flex-grow text-center text-xs font-mono" style={{ color: "var(--text-tertiary)" }}>
-            /home/visakh — zsh — layer:07
-          </p>
+    <section id="terminal" className="cyber-terminal-section px-4 sm:px-6 py-10 md:py-14">
+      <div className="w-full max-w-5xl mx-auto">
+        <div className="cyber-terminal-label">
+          <span>PERSONAL SYSTEM / NODE 01</span>
+          <span className="cyber-terminal-link"><i /> LINK: STABLE</span>
         </div>
 
-        {/* Terminal content */}
-        <div
-          ref={terminalContentRef}
-          className="p-4 sm:p-6 md:p-8 font-mono text-sm sm:text-base md:text-lg flex-grow overflow-y-auto overflow-x-hidden"
-          style={{ color: "var(--text-primary)" }}
-        >
-          <div className="flex items-center">
-            <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" style={{ color: "var(--accent)" }} />
-            <p className="ml-2 text-sm sm:text-base md:text-lg" style={{ color: "var(--accent)" }}>whoami</p>
-          </div>
-          <div className="mt-2 text-sm sm:text-base md:text-lg leading-relaxed whitespace-pre-line" style={{ color: "var(--text-secondary)" }}>
-            {typedText}
-            {!showPrompt && <span className="animate-pulse inline-block align-middle ml-1" style={{ backgroundColor: "var(--accent)", width: "0.5em", height: "1.1em" }}></span>}
-          </div>
-
-          {commandHistory.map((item, index) => (
-            <div key={index} className="mt-4">
-              <div className="flex items-center">
-                <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" style={{ color: "var(--accent)" }} />
-                <span className="ml-2 text-sm sm:text-base md:text-lg" style={{ color: "var(--accent)" }}>{item.command}</span>
+        <div className="crt-monitor">
+          <div className="crt-screen" onClick={handleTerminalClick}>
+            <div className="crt-titlebar">
+              <div className="crt-lights" aria-hidden="true">
+                <i className="crt-light-red" />
+                <i className="crt-light-amber" />
+                <i className="crt-light-green" />
               </div>
-              <div className="mt-2 text-sm sm:text-base md:text-lg leading-relaxed whitespace-pre-line" style={{ color: "var(--text-secondary)" }}>
-                {item.response}
+              <span>VISAKH.VIJAY — PERSONAL TERMINAL</span>
+              <span className="crt-titlebar-id">SYS.01</span>
+            </div>
+
+            <div
+              ref={terminalContentRef}
+              className="crt-terminal-content"
+            >
+              <div className="crt-boot-log" aria-label="System startup status">
+                <p><span>BIOS</span> AMIBIOS · 386DX ROM</p>
+                <p><span>MEMORY TEST</span> ......... 640K BASE OK</p>
+                <p><span>PHOSPHOR</span> ............ P3 PERSISTENCE [OK]</p>
+                <p><span>PROFILE INDEX</span> ....... MOUNTED</p>
+                <p><span>PROJECT DATABASE</span> ... ONLINE</p>
+                <p className="crt-boot-ready">BOOTING DOS FROM A: \IO.SYS</p>
               </div>
-            </div>
-          ))}
 
-          {showPrompt && (
-            <div className="flex items-center mt-4">
-              <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" style={{ color: "var(--accent)" }} />
-              <input
-                ref={terminalInputRef}
-                type="text"
-                value={currentCommand}
-                onChange={(e) => setCurrentCommand(e.target.value)}
-                onKeyDown={handleKeyPress}
-                className="ml-2 bg-transparent outline-none border-none w-full font-mono text-sm sm:text-base md:text-lg min-w-0"
-                placeholder="Type 'help' for available commands..."
-                style={{
-                  color: "var(--accent)",
-                  caretColor: "var(--accent)",
-                  fontSize: "inherit",
-                  fontFamily: "inherit",
-                }}
-              />
-            </div>
-          )}
-        </div>
-      </div>
+              <div className="flex items-center mt-6">
+                <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+                <p className="ml-2 text-sm sm:text-base md:text-lg">whoami</p>
+              </div>
+              <div className="crt-output mt-2 text-sm sm:text-base md:text-lg leading-relaxed whitespace-pre-line" aria-live="polite">
+                {typedText}
+                {!showPrompt && <span className="crt-cursor" aria-hidden="true" />}
+              </div>
 
-      {/* Status badge below terminal */}
-      <div className="mt-4 flex items-center justify-center">
-        <div className="cyber-status-badge">
-          <div className="status-dot" />
-          <span style={{ color: "var(--accent)" }}>SYSTEM STATUS: ONLINE</span>
+              {commandHistory.map((item, index) => (
+                <div key={index} className="mt-5">
+                  <div className="flex items-center">
+                    <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+                    <span className="ml-2 text-sm sm:text-base md:text-lg">{item.command}</span>
+                  </div>
+                  <div className="crt-output mt-2 text-sm sm:text-base md:text-lg leading-relaxed whitespace-pre-line">
+                    {item.response}
+                  </div>
+                </div>
+              ))}
+
+              {showPrompt && (
+                <div className="flex items-center mt-5">
+                  <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+                  <input
+                    ref={terminalInputRef}
+                    type="text"
+                    value={currentCommand}
+                    onChange={(e) => setCurrentCommand(e.target.value)}
+                    onKeyDown={handleKeyPress}
+                    className="crt-input ml-2 w-full min-w-0 font-mono text-sm sm:text-base md:text-lg"
+                    placeholder="Type 'help' for available commands..."
+                    aria-label="Terminal command"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="crt-control-row">
+            <div className="crt-control-group">
+              <span className="crt-control">PHOSPHOR <b>P3 / GREEN</b></span>
+              <span className="crt-control">REFRESH <b>60 HZ</b></span>
+              <span className="crt-control">SCAN <b>ACTIVE</b></span>
+            </div>
+            <span className="crt-power"><i /> POWER</span>
+          </div>
         </div>
+
       </div>
     </section>
   );
