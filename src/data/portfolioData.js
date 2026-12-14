@@ -1,42 +1,44 @@
 export const personalInfo = {
   name: "Visakh Vijay O",
-  role: "Software Development Engineer",
-  specialization: "Backend Systems & Data Engineering",
-  tagline: "Building distributed systems and high-throughput data pipelines.",
-  bio: "Software Development Engineer with experience building distributed backend systems and scalable data pipelines. Skilled in Python, Go, SQL, and the Azure ecosystem, with strong fundamentals in system design, fault tolerance, and performance optimization. Passionate about solving real-world data and infrastructure challenges.",
-  location: "Kerala, India",
+  role: "Software Engineer",
+  specialization: "Data Engineering & Distributed Systems",
+  tagline: "Building reliable data platforms and distributed systems with Python, Spark, and Kafka.",
+  bio: "Software Engineer specializing in data engineering and distributed systems, with 2+ years of experience building production batch and streaming pipelines using Python, SQL, Spark, Kafka, and Azure Databricks. Experienced in distributed processing, data quality, and end-to-end production delivery.",
+  location: "Trivandrum, India",
   email: "imvisakhvijay@gmail.com",
   github: "https://github.com/vskvj3",
   linkedin: "https://linkedin.com/in/visakhvj3",
   profileImage: "/images/profile.jpeg",
-  resumeUrl: "/resume_sde",
+  resumeUrl: "/Visakh_Vijay_Product_Data_Engineer_v5.pdf",
 };
 
 export const experience = [
   {
-    title: "Software Development Engineer",
+    title: "Data Engineer (Associate I - Data Engineering)",
     company: "UST",
     period: "Aug 2024 – Present",
+    location: "Trivandrum, India",
     type: "work",
-    description:
-      "Building distributed data pipelines and backend systems for enterprise-scale applications with a focus on performance, reliability, and scalability.",
+    description: "Building and operating production data interfaces and pipelines for a U.S. retailer with more than 2,000 stores.",
     bullets: [
-      "Contributed to a large-scale replenishment integration system for a U.S. retail chain (2000+ stores), ensuring reliable data synchronization across ERP systems",
-      "Refactored batch pipelines into Kafka-based real-time streaming workflows, improving data freshness and system maintainability",
-      "Improved Spark job performance by 35% through optimized joins, caching, and partitioning strategies",
-      "Built a multi-threaded Python data migration client reducing execution time by 33%",
-      "Implemented fault-tolerant retry and alerting mechanisms, eliminating recurring job failures and reducing manual intervention",
-      "Developed event-driven architectures and backend services for high-throughput data processing",
+      "Owned six production data interfaces comprising multiple PySpark and Databricks pipelines, integrating legacy and ERP systems.",
+      "Reduced distributed Spark workload execution time by 33% through join tuning, caching, and partitioning.",
+      "Migrated a batch pipeline to Kafka-based streaming, eliminating observed out-of-memory failures and reducing processing lag to under 20 minutes.",
+      "Implemented hash-based incremental processing for item master data, reducing ingestion volume by 60% and pipeline runtime by 20%.",
+      "Engineered a multithreaded Python client for REST API-based data migration, reducing end-to-end execution time by 33%.",
+      "Implemented idempotent MERGE writes, business-rule deduplication, validation failure thresholds, and stage-level recovery across bronze, silver, and gold tables.",
+      "Developed BigQuery data models and optimized SQL for cross-cloud ingestion, with automated retries and alerting.",
+      "Contributed to architecture reviews, unit testing, peer reviews, QA, GitHub releases, and production incident resolution within SLAs.",
     ],
     technologies: [
       "Python",
       "PySpark",
-      "Apache Spark",
+      "Spark",
       "Kafka",
       "Azure Databricks",
       "Azure Data Factory",
+      "BigQuery",
       "SQL",
-      "Docker",
     ],
   },
 ];
@@ -46,74 +48,75 @@ export const education = [
     title: "B.Tech Computer Science and Engineering",
     institution: "Government Engineering College, Kottayam (RIT Kottayam)",
     period: "2020 – 2024",
-    description:
-      "CGPA: 8.13. Strong foundation in data structures, algorithms, distributed systems, and database management.",
+    description: "CGPA: 8.13/10",
   },
-  {
-    title: "Higher Secondary (Computer Science)",
-    institution: "GHMSS Perinthalmanna",
-    period: "2018 – 2020",
-    description: "Focused on mathematics and computer science fundamentals.",
-  },
+];
+
+export const certifications = [
+  "Microsoft Certified: Azure Data Engineer Associate (DP-203)",
+  "Claude Certified Developer – Foundations",
+];
+
+export const achievements = [
+  "Solved 700+ data structures and algorithms problems on LeetCode and GeeksforGeeks.",
 ];
 
 export const skillCategories = [
   {
-    name: "Distributed Systems",
+    name: "Languages",
     skills: [
-      "gRPC",
-      "Leader-Follower Replication",
-      "Eventual Consistency",
-      "Fault Tolerance",
-      "Distributed Caching",
-      "Docker",
+      "Python",
+      "SQL",
+      "Java",
+      "Go",
+    ],
+  },
+  {
+    name: "Data Processing",
+    skills: [
+      "Apache Spark",
+      "PySpark",
+      "Spark SQL",
+      "Kafka",
+      "Structured Streaming",
+      "Delta Lake",
+    ],
+  },
+  {
+    name: "Cloud & Databases",
+    skills: [
+      "Azure Databricks",
+      "Azure Data Factory",
+      "BigQuery",
+      "SQL Server",
+      "MySQL",
     ],
   },
   {
     name: "Data Engineering",
     skills: [
-      "PySpark",
-      "Spark SQL",
-      "Kafka",
-      "Delta Lake",
-      "Azure Data Factory",
-      "Databricks",
       "ETL/ELT",
+      "Data Modeling",
       "SCD Type 2",
-    ],
-  },
-  {
-    name: "Backend Development",
-    skills: [
-      "Go",
-      "Python",
-      "Java",
-      "Node.js",
-      "Express.js",
+      "Data Quality",
       "REST APIs",
-      "SQL",
-    ],
-  },
-  {
-    name: "Cloud & Platforms",
-    skills: [
-      "Azure",
-      "Cosmos DB",
-      "Blob Storage",
-      "BigQuery",
-      "MySQL",
-      "MongoDB",
-    ],
-  },
-  {
-    name: "Frontend & Tools",
-    skills: [
-      "React",
-      "Next.js",
-      "Tailwind CSS",
       "Git",
       "Linux",
-      "Bash",
+      "Docker",
+      "CI/CD",
+    ],
+  },
+  {
+    name: "AI & Developer Tools",
+    skills: [
+      "Claude Code",
+      "GitHub Copilot",
+      "ChatGPT",
+      "Prompt Engineering",
+      "Structured Outputs",
+      "AI-assisted Testing",
+      "Debugging",
+      "Refactoring",
     ],
   },
 ];
@@ -122,14 +125,14 @@ export const skillCategories = [
 export const featuredProjectIds = ["Geomys", "SwiggyDataPipeline", "dposn"];
 
 export const aboutStory = [
-  "I specialize in building distributed systems and data-intensive applications. My work focuses on designing scalable backend architectures and reliable data pipelines that handle real-world production workloads.",
-  "At UST, I work on high-throughput data systems involving Spark, Kafka, and Azure, where I optimize performance, improve reliability, and design event-driven workflows.",
-  "I enjoy working at the intersection of backend engineering and data engineering — solving problems related to scalability, consistency, and system design.",
+  "I build production batch and streaming data pipelines using Python, SQL, Spark, Kafka, and Azure Databricks.",
+  "At UST, I work on data interfaces integrating legacy and ERP systems, improving pipeline performance, data quality, and operational reliability.",
+  "I enjoy solving distributed processing challenges and delivering reliable data systems end to end.",
 ];
 
 export const terminalResponses = {
-  whoami: `Software Development Engineer focused on distributed systems and data pipelines.
-Experienced in building scalable backend infrastructure, optimizing Spark workloads, and designing real-time streaming systems.
+  whoami: `Software Engineer specializing in data engineering and distributed systems.
+Experienced in building production batch and streaming pipelines, optimizing Spark workloads, and improving data quality.
 Currently working at UST. Always exploring system design, performance, and architecture.`,
   help: `Available commands:
   help      - Show this help message

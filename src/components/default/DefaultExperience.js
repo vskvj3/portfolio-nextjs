@@ -25,7 +25,7 @@ export default function DefaultExperience() {
                     className="text-base font-medium"
                     style={{ color: "var(--accent)" }}
                   >
-                    {role.company}
+                    {role.company} · {role.location}
                   </p>
                 </div>
                 <p
