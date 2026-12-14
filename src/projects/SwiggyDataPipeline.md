@@ -3,8 +3,8 @@ title: 'Swiggy Restaurant Data Pipeline'
 date: '2024-08-01'
 priority: 4
 github: 'https://github.com/vskvj3/End-to-End-Pipeline-for-Swiggy-Restaurant-Data'
-tags: ['PySpark', 'Azure Data Factory', 'Databricks', 'Python', 'SQL']
-description: 'This project develops a data engineering pipeline to analyze restaurant data from various cities on the Swiggy platform. Using PySpark, Spark SQL, and Azure Data Factory, the data is processed and transformed to generate insights on ratings, cuisines, and trends, presented through databricks dashboard.'
+tags: ['PySpark', 'Delta Lake', 'Azure Data Factory', 'Databricks', 'Python', 'SQL']
+description: 'Built a multi-city restaurant data pipeline using Azure Data Factory and Databricks, with Delta Lake SCD Type 2 for historical versioning.'
 ---
 
 # Swiggy Restaurant Data Pipeline
@@ -15,6 +15,7 @@ This project develops a data engineering pipeline to analyze restaurant data fro
 ## Features  
 - **Data Ingestion**: Data from JSON sources is ingested into Azure Data Lake using Azure Data Factory.  
 - **Data Transformation**: PySpark is used to cleanse, transform, and aggregate the data.  
+- **Historical Versioning**: Delta Lake implements SCD Type 2 to preserve changes over time.
 - **Data Quality Assurance**: Techniques to ensure data accuracy and consistency, including null handling, and integrity validation.  
 - **SQL Analysis**: Spark SQL queries to extract insights on delta tables.  
 - **Visualization**: Dashboards created using Databricks to visualize restaurant trends.  

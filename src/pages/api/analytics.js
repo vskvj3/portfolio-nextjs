@@ -41,8 +41,12 @@ async function getGeoLocation(ip) {
 
   try {
     const res = await fetch(
-      `http://ip-api.com/json/${ip}?fields=status,city,regionName,country,countryCode,lat,lon,timezone,isp`
+      `http://ip-api.com/json/${ip}?fields=status,city,regionName,country,countryCode,lat,lon,timezone,isp`,
+      { signal: AbortSignal.timeout(3000) }
     );
+    if (!res.ok) {
+      throw new Error(`Geolocation service returned ${res.status}`);
+    }
     const data = await res.json();
 
     if (data.status === "fail") {

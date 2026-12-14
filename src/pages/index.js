@@ -9,6 +9,7 @@ import DefaultHero from "@/components/default/DefaultHero";
 import DefaultExperience from "@/components/default/DefaultExperience";
 import DefaultProjects from "@/components/default/DefaultProjects";
 import DefaultSkills from "@/components/default/DefaultSkills";
+import DefaultEducation from "@/components/default/DefaultEducation";
 import DefaultBlogPreview from "@/components/default/DefaultBlogPreview";
 import DefaultContact from "@/components/default/DefaultContact";
 
@@ -56,7 +57,7 @@ export default function Home({ allPostsData, allProjectsData, featuredProjects }
         worksFor: { "@type": "Organization", name: "UST" },
       }}
     >
-      <meta name="keywords" content="Visakh Vijay O, Software Engineer, Data Engineering, PySpark, Azure, Portfolio" />
+      <meta name="keywords" content="Visakh Vijay O, Data Engineer, PySpark, Apache Spark, Kafka, Azure Databricks, BigQuery, Portfolio" />
       <meta name="author" content={personalInfo.name} />
     </SEO>
   );
@@ -80,6 +81,7 @@ export default function Home({ allPostsData, allProjectsData, featuredProjects }
       <DefaultExperience />
       <DefaultProjects projects={featuredProjects} />
       <DefaultSkills />
+      <DefaultEducation />
       <DefaultBlogPreview posts={allPostsData} />
       <DefaultContact />
     </>
